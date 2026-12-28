@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="frames" path="frames/" />
+    <external-path name="phone" path="." />
+    <root-path name="card" path="storage/" />
+</paths>

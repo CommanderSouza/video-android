@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A small cinema: a lit screen between red curtains, over a row of seats. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M37,40h34v27h-34z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="40" android:endX="54" android:endY="67">
+                <item android:offset="0" android:color="#FFFFF1DC" />
+                <item android:offset="1" android:color="#FFF6CE95" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#5A1E33" android:pathData="M50,48.2v10.8a1.4,1.4 0,0 0,2.1 1.2l9,-5.4a1.4,1.4 0,0 0,0 -2.4l-9,-5.4a1.4,1.4 0,0 0,-2.1 1.2z" />
+    <path android:fillColor="#D9483B" android:pathData="M31,36h12.5c0,13 -2.5,24 -8.5,34h-4zM77,36h-12.5c0,13 2.5,24 8.5,34h4z" />
+    <path android:fillColor="#B5342F" android:pathData="M34.5,36h3.6c0,13 -1.4,24 -4.6,34h-2.5c2.4,-10 3.5,-21 3.5,-34zM73.5,36h-3.6c0,13 1.4,24 4.6,34h2.5c-2.4,-10 -3.5,-21 -3.5,-34z" />
+    <path android:fillColor="#D9483B" android:pathData="M31.5,31h45a2,2 0,0 1,2 2v6.5a4.9,4.9 0,0 1,-9.8 0a4.9,4.9 0,0 1,-9.8 0a4.9,4.9 0,0 1,-9.8 0a4.9,4.9 0,0 1,-9.8 0a4.9,4.9 0,0 1,-9.8 0v-6.5a2,2 0,0 1,2 -2z" />
+    <path android:fillColor="#F2B75C" android:pathData="M31.5,31h45a2,2 0,0 1,2 2v1.6h-49v-1.6a2,2 0,0 1,2 -2z" />
+    <path android:fillColor="#7FC4C9" android:pathData="M33,71a4,4 0,0 1,4 -4h4a4,4 0,0 1,4 4v7h-12zM48,71a4,4 0,0 1,4 -4h4a4,4 0,0 1,4 4v7h-12zM63,71a4,4 0,0 1,4 -4h4a4,4 0,0 1,4 4v7h-12z" />
+    <path android:fillColor="#4E979E" android:pathData="M31,74h46v2.5a1.5,1.5 0,0 1,-1.5 1.5h-43a1.5,1.5 0,0 1,-1.5 -1.5z" />
+</vector>
