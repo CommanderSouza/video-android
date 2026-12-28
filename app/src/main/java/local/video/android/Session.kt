@@ -16,6 +16,7 @@ import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Bundle
 import android.os.IBinder
+import android.os.PowerManager
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -121,6 +122,9 @@ internal object Session {
 
 /** Keeps the app alive while the sound goes on without the player's screen. */
 class PlaybackService : Service() {
+    // A stream that has to fill up again makes no sound, which is all that would keep a dark phone awake
+    private val awake by lazy { getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "video:sound").apply { setReferenceCounted(false) } }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -142,7 +146,9 @@ class PlaybackService : Service() {
         return START_NOT_STICKY
     }
 
+    @SuppressLint("WakelockTimeout") // as long as a film may be; it ends with the sound
     private fun show() {
+        if (Player.state.value.playing || Player.state.value.waiting) awake.acquire() else awake.release()
         val notification = notification()
         try {
             startForeground(ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
@@ -177,6 +183,7 @@ class PlaybackService : Service() {
 
     override fun onDestroy() {
         if (running == this) running = null
+        awake.release()
         super.onDestroy()
     }
 
