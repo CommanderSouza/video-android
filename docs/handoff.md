@@ -1,7 +1,7 @@
 # Handoff
 
 Written by a Duet session on 2026-12-28, for Claude Code on Ricardo's machine. The app is new and has **never run on a
-phone or an emulator**: everything below was built, tested on the JVM and looked at as pictures, no more.
+phone**: everything below was built, tested on the JVM and looked at as pictures, and a first test build played a video on an emulator.
 It follows Escale's `docs/handoff.md`, `docs/look.md` and `docs/integrations.md`. Escale's side is on its own branch
 `duet/video`, with `docs/handoff-video.md`.
 
@@ -51,6 +51,16 @@ Left out: copying and moving files, an editor for the player's buttons, certific
   seeking, adding subtitles, screenshots, the end of a file and a missing file. The one refused, `audio-set-media-role`,
   is newer than 0.37. The app has mpv 0.41, so the options of Android and those renamed since are only looked up in its library.
 - WebDAV against a small server in the tests, without a login. Nextcloud itself was never asked.
+
+## Test build 1, 2026-12-31
+
+He asked for APKs to try: `video-test-1.apk`, the debug build `local.video.android.debug` with Android's debug mode off, as that makes an app slow, signed with a key made for the test (`adb run-as` needs a normal debug build,
+and one signed with another key goes on only after this one is removed). It follows **the Escale he has
+at home**, 0.27.0: `EscaleTheme.kt` is the copy of Camera and Files, in which a debug app asks the Escale that is the home screen. A release asks as before; take it into Escale's reference copy, or drop it here.
+That Escale knows nothing of this app yet, so its widgets and search wait for `duet/companions`. Besides, a row without an action no longer swallows taps (`Line` in `Look.kt`), which Files had on a phone. All tests of the app passed again.
+
+Started for the first time, on an emulator (Android 16, x86-64, very slow). It plays an mp4 with mpv: picture, sound, turning to the side, leaving, and then *Continue watching* with its picture and the time left. The debug build on x86-64; real files, the video chip and the
+release build are still to try.
 
 ## Test on the phone, in this order
 
